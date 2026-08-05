@@ -1,0 +1,22 @@
+services:
+  neo4j:
+    image: neo4j:5.26.0
+    container_name: neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474"   # HTTP (Browser)
+      - "7687:7687"   # Bolt
+    environment:
+      NEO4J_AUTH: ${NEO4J_USERNAME:-neo4j}/${NEO4J_PASSWORD:-neo4j_password}
+      NEO4J_initial_dbms_default__database: tesla-10k
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - infra-network
+
+volumes:
+  neo4j_data:
+
+networks:
+  infra-network:
+    external: true
